@@ -1,6 +1,6 @@
 library(arsenal)
 rm(list=ls())
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_6year_filtered.Rda')
+load('./SNP_Death_dataset_6year_filtered.Rda')
 all_cause_SNP_filtered_6year<-all_cause_SNP_filtered_6year[!colnames(all_cause_SNP_filtered_6year) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
 all_cause_SNP_filtered_6year$MPV<-as.numeric(all_cause_SNP_filtered_6year$MPV)
 all_cause_SNP_filtered_6year$PDW<-as.numeric(all_cause_SNP_filtered_6year$PDW)
@@ -38,7 +38,7 @@ tab_sum <- summary(
   digits.integer = 0,
   text = FALSE
 )
-write2word(tab_sum, file = "C:/Users/30697/Desktop/Table2_Event.docx")
+write2word(tab_sum, file = "./Table2_Event.docx")
 
 
 

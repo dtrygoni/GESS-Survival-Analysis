@@ -7,9 +7,9 @@ library(arsenal)
 
 
 ###### data ##########
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/Clinical_dataset.Rda')
-load("C:/Users/30697/Desktop/PhD/Working/Survival/Data/Allcausemortalify_data.Rda")
-load("C:/Users/30697/Desktop/PhD/Code/Database_engineering/MACCE_survival_data.Rda")
+load('./Clinical_dataset.Rda')
+load("./Allcausemortalify_data.Rda")
+load("./MACCE_survival_data.Rda")
 
 all_cause<-full_join(x=clinical_data,y=survival_dataset_death,by="ID")
 all_cause<-all_cause[!is.na(all_cause$Event),]
@@ -73,7 +73,7 @@ write2word(tab, "C:/Users/30697/Desktop/PhD/Working/Survival/Results/Descriptive
 ctrl <- tableby.control(continuous = list(stats = c("pick")))
 tab <- tableby(MACCE ~ ., data = MACCE_clinical[!colnames(MACCE_clinical) %in% c('ID')], numeric.stats=c("medianq1q3"),cat.stats=c("countpct"),digits= 2L,numeric.test="kwt")
 summary(tab, text = TRUE)
-write2word(tab, "C:/Users/30697/Desktop/PhD/Working/Survival/Results/Descriptive_Statistics_MACCE", title="Descriptive_Statistics_MACCE")
+write2word(tab, "./Descriptive_Statistics_MACCE", title="Descriptive_Statistics_MACCE")
 
 
 

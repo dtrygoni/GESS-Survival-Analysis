@@ -32,19 +32,19 @@ snp_numeric_convert <-function(dataset,snp_columns,levels){
 
 
 ################## Data ###########################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_filtered.Rda')
+load('./SNP_Death_dataset_filtered.Rda')
 all_cause_SNP_filtered<-all_cause_SNP_filtered[!colnames(all_cause_SNP_filtered) %in% c("TOTAL.SS")]
 all_cause_SNP_filtered$MPV<-as.numeric(all_cause_SNP_filtered$MPV)
 all_cause_SNP_filtered$PDW<-as.numeric(all_cause_SNP_filtered$PDW)
 
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_MACCE_dataset_filtered.Rda')
+load('./SNP_MACCE_dataset_filtered.Rda')
 MACCE_SNP_filtered<-MACCE_SNP_filtered[!colnames(MACCE_SNP_filtered) %in% c("TOTAL.SS")]
 MACCE_SNP_filtered$MPV<-as.numeric(MACCE_SNP_filtered$MPV)
 MACCE_SNP_filtered$PDW<-as.numeric(MACCE_SNP_filtered$PDW)
 
 #load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_6year_filtered.Rda')
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_6year_filtered_MAF_10.Rda')
+load('./SNP_Death_dataset_6year_filtered_MAF_10.Rda')
 all_cause_SNP_filtered_6year<-all_cause_SNP_filtered_6year[!colnames(all_cause_SNP_filtered_6year) %in% c("TOTAL.SS")]
 all_cause_SNP_filtered_6year$MPV<-as.numeric(all_cause_SNP_filtered_6year$MPV)
 all_cause_SNP_filtered_6year$PDW<-as.numeric(all_cause_SNP_filtered_6year$PDW)
@@ -66,10 +66,10 @@ all_cause_SNP_filtered_6year$culprit_vessel_LM<-as.factor(all_cause_SNP_filtered
 
 
 #################### 3-year All cause mortality #################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/Clinical_univariate_results.Rda')
+load('./COX_univariate_Death/Clinical_univariate_results.Rda')
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_univariate_results.Rda')
+load('./COX_univariate_Death/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors<-c()
@@ -106,7 +106,7 @@ all_cause_SNP_filtered<-all_cause_SNP_filtered[colnames(all_cause_SNP_filtered) 
                                                                                        "SYNTAX.SCORE","culprit_vessel_LM",'ACS')]
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_levels.Rda')
+load('./COX_univariate_Death/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(all_cause_SNP_filtered)[which(grepl("rs",colnames(all_cause_SNP_filtered)))]
 length_snps<-length(snps)
@@ -154,7 +154,7 @@ all_cause_SNP_filtered$SYNTAX.SCORE.II<-syntaxII
 
 ########### 1.1 Data driven Clinical model #################
 ## Load candidate features from univariate results 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/Clinical_univariate_results.Rda')
+load('./Clinical_univariate_results.Rda')
 
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 cols_multpl_factors<-c()
@@ -275,22 +275,22 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 ########### 1.2 Data Driven Clinical + SNP model #####################
 ## Load candidate features from univariate results 
 set.seed(123)
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/Clinical_univariate_results.Rda')
+load('./Clinical_univariate_results.Rda')
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_univariate_results.Rda')
+load('./SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 
@@ -332,7 +332,7 @@ dataset<-dataset[!colnames(dataset) %in% c('CCB','ACS','chronic.coronary1','SMOK
                                            'rs4244285','AGE','chronic.coronary')]
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_levels.Rda')
+load('./COX_univariate_Death/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -472,14 +472,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 ##### SNP levels
@@ -517,7 +517,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 
@@ -541,7 +541,7 @@ exp(cbind(HR = coef(final_cox), confint(final_cox)))
 
 
 ########### 1.4 SYNTAX SCORE model + SNPs #########################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_univariate_results.Rda')
+load('./COX_univariate_Death/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -561,7 +561,7 @@ dataset<-all_cause_SNP_filtered[colnames(all_cause_SNP_filtered) %in% c('Time','
 dataset$Event<-as.numeric(as.character(dataset$Event))
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_levels.Rda')
+load('./COX_univariate_Death/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -718,7 +718,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 
@@ -733,14 +733,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 
@@ -762,7 +762,7 @@ summary(final_cox)
 exp(cbind(HR = coef(final_cox), confint(final_cox)))
 
 ########### 1.6 SYNTAX SCORE II model + SNPS ##############################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_univariate_results.Rda')
+load('./COX_univariate_Death/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -782,7 +782,7 @@ dataset<-all_cause_SNP_filtered[colnames(all_cause_SNP_filtered) %in% c('Time','
 dataset$Event<-as.numeric(as.character(dataset$Event))
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_levels.Rda')
+load('./COX_univariate_Death/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -909,14 +909,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 ##### SNP levels
@@ -954,7 +954,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 
@@ -978,16 +978,16 @@ print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
 set.seed(123)
 #load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_filtered.Rda')
 #all_cause_SNP_filtered<-all_cause_SNP_filtered[!colnames(all_cause_SNP_filtered) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_MACCE_dataset_filtered.Rda')
+load('./SNP_MACCE_dataset_filtered.Rda')
 MACCE_SNP_filtered<-MACCE_SNP_filtered[!colnames(MACCE_SNP_filtered) %in% c("TOTAL.SS","WorstTIMIflow")]
 MACCE_SNP_filtered$culprit_vessel_LM<-ifelse(MACCE_SNP_filtered$`culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM`=='4',1,0)
 MACCE_SNP_filtered$culprit_vessel_LM[is.na(MACCE_SNP_filtered$culprit_vessel_LM)]<-0
 MACCE_SNP_filtered$culprit_vessel_LM<-as.factor(MACCE_SNP_filtered$culprit_vessel_LM)
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/Clinical_univariate_results.Rda')
+load('./COX_univariate_MACCE/Clinical_univariate_results.Rda')
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
+load('./COX_univariate_MACCE/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 
@@ -1026,7 +1026,7 @@ MACCE_SNP_filtered<-MACCE_SNP_filtered[colnames(MACCE_SNP_filtered) %in% c('Time
 
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_levels.Rda')
+load('./COX_univariate_MACCE/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(MACCE_SNP_filtered)[which(grepl("rs",colnames(MACCE_SNP_filtered)))]
 length_snps<-length(snps)
@@ -1080,7 +1080,7 @@ MACCE_SNP_filtered$SYNTAX.SCORE.II<-syntaxII
 
 ########### 2.1 Data driven Clinical model######################
 ## Load candidate features from univariate results 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/Clinical_univariate_results.Rda')
+load('./COX_univariate_MACCE/Clinical_univariate_results.Rda')
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 cols_multpl_factors<-c()
 for(col in candidates_clinical$Predictor){
@@ -1185,14 +1185,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 
@@ -1215,10 +1215,10 @@ print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
 
 ########### 2.2 Data Driven Clinical + SNP model ############
 ## Load candidate features from univariate results 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/Clinical_univariate_results.Rda')
+load('./COX_univariate_MACCE/Clinical_univariate_results.Rda')
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
+load('./COX_univariate_MACCE/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 
@@ -1256,7 +1256,7 @@ dataset<-dataset[!colnames(dataset) %in% c('SYNTAX.SCORE','SYNTAX.RISK','SYNTAX.
 dataset$MACCE<-as.numeric(as.character(dataset$MACCE))
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_levels.Rda')
+load('./COX_univariate_MACCE/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -1404,14 +1404,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 ##### SNP levels
@@ -1449,7 +1449,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 
@@ -1468,7 +1468,7 @@ summary(final_cox)
 # Hazard ratios with 95% CI
 exp(cbind(HR = coef(final_cox), confint(final_cox)))
 ########### 2.4 SYNTAX SCORE model + SNPs
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
+load('./COX_univariate_MACCE/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -1488,7 +1488,7 @@ dataset<-MACCE_SNP_filtered[colnames(MACCE_SNP_filtered) %in% c('Time','MACCE','
 dataset$MACCE<-as.numeric(as.character(dataset$MACCE))
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_levels.Rda')
+load('./Results/COX_univariate_MACCE/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -1560,7 +1560,7 @@ summary(final_cox)
 # Hazard ratios with 95% CI
 exp(cbind(HR = coef(final_cox), confint(final_cox)))
 ########### 2.6 SYNTAX SCORE II model + SNPs
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
+load('./COX_univariate_MACCE/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -1580,7 +1580,7 @@ dataset<-MACCE_SNP_filtered[colnames(MACCE_SNP_filtered) %in% c('Time','MACCE','
 dataset$MACCE<-as.numeric(as.character(dataset$MACCE))
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_levels.Rda')
+load('./COX_univariate_MACCE/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -1695,14 +1695,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 ##### SNP levels
@@ -1739,7 +1739,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 
@@ -1753,7 +1753,7 @@ print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
 
 
 ########### 2.4 SYNTAX SCORE model + SNPs #########################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
+load('./COX_univariate_MACCE/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -1773,7 +1773,7 @@ dataset<-MACCE_SNP_filtered[colnames(MACCE_SNP_filtered) %in% c('Time','MACCE','
 dataset$MACCE<-as.numeric(as.character(dataset$MACCE))
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_levels.Rda')
+load('./COX_univariate_MACCE/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -1929,7 +1929,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = ".p/Levels.docx")
 
 
 
@@ -1944,7 +1944,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 res_table_un_wanted<-res_table_un_wanted[order(res_table_un_wanted$Predictors),]
 doc <- read_docx() |> 
@@ -1952,7 +1952,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 
@@ -1974,7 +1974,7 @@ summary(final_cox)
 exp(cbind(HR = coef(final_cox), confint(final_cox)))
 
 ########### 2.6 SYNTAX SCORE II model + SNPS ##############################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
+load('./COX_univariate_MACCE/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -1994,7 +1994,7 @@ dataset<-MACCE_SNP_filtered[colnames(MACCE_SNP_filtered) %in% c('Time','MACCE','
 dataset$MACCE<-as.numeric(as.character(dataset$MACCE))
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_levels.Rda')
+load('./COX_univariate_MACCE/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -2121,14 +2121,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 ##### SNP levels
@@ -2166,7 +2166,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 
@@ -2187,10 +2187,10 @@ print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
 
 
 ####################### All cause mortality - 6 years ##############################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
+load('./COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_univariate_results_MAF_10.Rda')
+load('./COX_univariate_Death_6year/SNP_univariate_results_MAF_10.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors<-c()
@@ -2227,7 +2227,7 @@ all_cause_SNP_filtered_6year<-all_cause_SNP_filtered_6year[colnames(all_cause_SN
                                                                                        "SYNTAX.SCORE","culprit_vessel_LM",'ACS')]
 
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_levels_MAF_10.Rda')
+load('./COX_univariate_Death_6year/SNP_levels_MAF_10.Rda')
 levels_wanted<-list()
 snps<-colnames(all_cause_SNP_filtered_6year)[which(grepl("rs",colnames(all_cause_SNP_filtered_6year)))]
 length_snps<-length(snps)
@@ -2280,7 +2280,7 @@ all_cause_SNP_filtered_6year$SYNTAX.SCORE.II<-syntaxII
 
 ########### 3.1 Data driven Clinical model#########################
 ## Load candidate features from univariate results 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
+load('./COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
 
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 cols_multpl_factors<-c()
@@ -2402,22 +2402,22 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 ########### 3.2 Data Driven Clinical + SNP model #########################
 ## Load candidate features from univariate results 
 set.seed(123)
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
+load('./COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
 candidates_clinical<-results_univ_cox[results_univ_cox$`p (LRT)`< 0.10,]
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_univariate_results_MAF_10.Rda')
+load('./Results/COX_univariate_Death_6year/SNP_univariate_results_MAF_10.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 
@@ -2462,7 +2462,7 @@ dataset<-dataset[!colnames(dataset) %in% c('CCB','X....FAMILY.HISTORY','Briliiqu
                                            'rs6725887','rs1799945','rs17678683',
                                            'rs16986953','rs11984041','rs12413409','ACEI')]
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_levels_MAF_10.Rda')
+load('./COX_univariate_Death_6year/SNP_levels_MAF_10.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -2605,14 +2605,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 ##### SNP levels
@@ -2650,7 +2650,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 ########### 3.3 SYNTAX SCORE model ##############
@@ -2671,7 +2671,7 @@ exp(cbind(HR = coef(final_cox), confint(final_cox)))
 
 
 ########### 3.4 SYNTAX SCORE model + SNPs ###############
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_univariate_results.Rda')
+load('./COX_univariate_Death_6year/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -2695,7 +2695,7 @@ dataset<-dataset[!colnames(dataset) %in% c('CCB','X....FAMILY.HISTORY','Briliiqu
                                            'rs16986953','rs11984041','rs12413409',' rs11191416',
                                            'rs11191416')]
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_levels.Rda')
+load('./COX_univariate_Death_6year/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -2815,14 +2815,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 
 
@@ -2861,7 +2861,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 ########### 3.5 SYNTAX SCORE II model #########
@@ -2878,7 +2878,7 @@ summary(final_cox)
 exp(cbind(HR = coef(final_cox), confint(final_cox)))
 
 ########### 3.6 SYNTAX SCORE II model + SNPS ################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_univariate_results.Rda')
+load('./COX_univariate_Death_6year/SNP_univariate_results.Rda')
 candidates_snp<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`< 0.10,]
 
 cols_multpl_factors_snp<-c()
@@ -2902,7 +2902,7 @@ dataset<-dataset[!colnames(dataset) %in% c('CCB','X....FAMILY.HISTORY','Briliiqu
                                            'rs16986953','rs11984041','rs12413409',' rs11191416',
                                            'rs11191416')]
 #### Load SNP levels ###
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_levels.Rda')
+load('./COX_univariate_Death_6year/SNP_levels.Rda')
 levels_wanted<-list()
 snps<-colnames(dataset)[which(grepl("rs",colnames(dataset)))]
 length_snps<-length(snps)
@@ -3018,14 +3018,14 @@ doc <- read_docx() |>
   body_add_flextable(flextable(res_table)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Multivariate_table.docx")
+print(doc, target = "./Multivariate_table.docx")
 
 doc <- read_docx() |> 
   body_add_par("Example Data Table", style = "heading 1") |> 
   body_add_flextable(flextable(res_table_un_wanted)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Univar_table.docx")
+print(doc, target = "./Univar_table.docx")
 
 ##### SNP levels
 form_init<-strsplit(final_formula_str,split="\\+")[[1]]
@@ -3062,7 +3062,7 @@ doc <- read_docx() |>
   body_add_flextable(flextable(df)) |> 
   body_add_par("Generated automatically in R.", style = "Normal")
 
-print(doc, target = "C:/Users/30697/Desktop/Levels.docx")
+print(doc, target = "./Levels.docx")
 
 
 

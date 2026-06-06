@@ -345,11 +345,11 @@ genetic_modelling<-'Optimal'#Codominant, Optimal
 
 
 ############## Data ######################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Clinical_dataset.Rda')
-load("C:/Users/30697/Desktop/PhD/Working/Survival/Data/Allcausemortalify_data.Rda")
-load("C:/Users/30697/Desktop/PhD/Code/Database_engineering/MACCE_survival_data.Rda")
-load("C:/Users/30697/Desktop/PhD/Code/Database_engineering/MACCE_survival_data.Rda")
-load("C:/Users/30697/Desktop/PhD/Working/Survival/Data/Allcausemortalify_6year_data.Rda")
+load('./SNP_Clinical_dataset.Rda')
+load("./Allcausemortalify_data.Rda")
+load("./MACCE_survival_data.Rda")
+load("./MACCE_survival_data.Rda")
+load("./Allcausemortalify_6year_data.Rda")
 
 all_cause<-full_join(x=full_dataset,y=survival_dataset_death,by="ID")
 all_cause<-all_cause[!is.na(all_cause$Event),]
@@ -383,7 +383,7 @@ all_cause_6year<-all_cause_6year[!is.na(all_cause_6year$SYNTAX.SCORE),]
 
 
 ######################### Include "other.other" and "ACS" we lose only 10 patients from 1 ###### 
-path_data <- 'C:/Users/30697/Desktop/PhD/Data/GESS/PatientData_final_TD_ap_22.10.xlsx'
+path_data <- './GESS/PatientData_final_TD_ap_22.10.xlsx'
 sheets <- readxl::excel_sheets(path_data) 
 differential_table<-data.frame(read_excel(path_data,sheet=sheets[3]))
 differential_table$ID<-differential_table$ΚΩΔΙΚΟΣ.ΑΣΘΕΝΗ
@@ -413,9 +413,9 @@ MACCE_SNP_filtered<-quality_controlSNP_MACCE(MACCE_clinical,SNP_cols,genetic_mod
 all_cause_SNP_filtered_6year<-quality_controlSNP_event(all_cause_6year,SNP_cols,genetic_modelling=genetic_modelling,HWE_threshold=HWE_threshold,MAF_threshold=MAF_threshold)
 
 
-save(all_cause_SNP_filtered,file='C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_filtered.Rda')
-save(MACCE_SNP_filtered,file='C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_MACCE_dataset_filtered.Rda')
-save(all_cause_SNP_filtered_6year,file='C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_6year_filtered_MAF_5.Rda')
+save(all_cause_SNP_filtered,file='./Data/SNP_Death_dataset_filtered.Rda')
+save(MACCE_SNP_filtered,file='./Data/SNP_MACCE_dataset_filtered.Rda')
+save(all_cause_SNP_filtered_6year,file='./Data/SNP_Death_dataset_6year_filtered_MAF_5.Rda')
 
 
 
@@ -423,64 +423,3 @@ save(all_cause_SNP_filtered_6year,file='C:/Users/30697/Desktop/PhD/Working/Survi
 
 
 
-
-
-
-
-
-
-
-
-##################################### SMURF calculation ################################
-#load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_filtered.Rda')
-all_cause_SNP_filtered$SMuRF_less<-ifelse(all_cause_SNP_filtered$HYPERTENSION==1,0,
-                                          ifelse(all_cause_SNP_filtered$SMOKING==1,0,
-                                                 ifelse(all_cause_SNP_filtered$`DIABETES MELLITUS`==1,0,
-                                                        ifelse(all_cause_SNP_filtered$DYSLIPIDAEMIA==1,0,1))))
-
-all_cause_SNP_filtered$SMURF_number<-ifelse(all_cause_SNP_filtered$SMOKING==0,0,1)+ifelse(all_cause_SNP_filtered$DYSLIPIDAEMIA==0,0,1)+
-  ifelse(all_cause_SNP_filtered$HYPERTENSION==0,0,1)+ifelse(all_cause_SNP_filtered$`DIABETES MELLITUS`==0,0,1)
-
-all_cause_SNP_filtered$SMURF_number<-as.factor(all_cause_SNP_filtered$SMURF_number)
-all_cause_SNP_filtered$MPV<-as.numeric(all_cause_SNP_filtered$MPV)
-all_cause_SNP_filtered$PDW<-as.numeric(all_cause_SNP_filtered$PDW)
-all_cause_SNP_filtered<-all_cause_SNP_filtered[!colnames(all_cause_SNP_filtered) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
-
-
-all_cause_SNP_filtered_6year$SMuRF_less<-ifelse(all_cause_SNP_filtered_6year$HYPERTENSION==1,0,
-                                          ifelse(all_cause_SNP_filtered_6year$SMOKING==1,0,
-                                                 ifelse(all_cause_SNP_filtered_6year$`DIABETES MELLITUS`==1,0,
-                                                        ifelse(all_cause_SNP_filtered_6year$DYSLIPIDAEMIA==1,0,1))))
-
-all_cause_SNP_filtered_6year$SMURF_number<-ifelse(all_cause_SNP_filtered_6year$SMOKING==0,0,1)+ifelse(all_cause_SNP_filtered_6year$DYSLIPIDAEMIA==0,0,1)+
-  ifelse(all_cause_SNP_filtered_6year$HYPERTENSION==0,0,1)+ifelse(all_cause_SNP_filtered_6year$`DIABETES MELLITUS`==0,0,1)
-all_cause_SNP_filtered_6year$SMURF_number<-as.factor(all_cause_SNP_filtered_6year$SMURF_number)
-all_cause_SNP_filtered_6year$MPV<-as.numeric(all_cause_SNP_filtered_6year$MPV)
-all_cause_SNP_filtered_6year$PDW<-as.numeric(all_cause_SNP_filtered_6year$PDW)
-all_cause_SNP_filtered_6year<-all_cause_SNP_filtered_6year[!colnames(all_cause_SNP_filtered_6year) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
-
-
-
-MACCE_SNP_filtered$SMuRF_less<-ifelse(MACCE_SNP_filtered$HYPERTENSION==1,0,
-                                          ifelse(MACCE_SNP_filtered$SMOKING==1,0,
-                                                 ifelse(MACCE_SNP_filtered$`DIABETES MELLITUS`==1,0,
-                                                        ifelse(MACCE_SNP_filtered$DYSLIPIDAEMIA==1,0,1))))
-
-MACCE_SNP_filtered$SMURF_number<-ifelse(MACCE_SNP_filtered$SMOKING==0,0,1)+ifelse(MACCE_SNP_filtered$DYSLIPIDAEMIA==0,0,1)+
-  ifelse(MACCE_SNP_filtered$HYPERTENSION==0,0,1)+ifelse(MACCE_SNP_filtered$`DIABETES MELLITUS`==0,0,1)
-
-MACCE_SNP_filtered$SMURF_number <- as.factor(MACCE_SNP_filtered$SMURF_number)
-MACCE_SNP_filtered$MPV<-as.numeric(MACCE_SNP_filtered$MPV)
-MACCE_SNP_filtered$PDW<-as.numeric(MACCE_SNP_filtered$PDW)
-MACCE_SNP_filtered<-MACCE_SNP_filtered[!colnames(MACCE_SNP_filtered) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
-
-
-
-
-all_cause_SNP_filtered<-all_cause_SNP_filtered[!colnames(all_cause_SNP_filtered) %in% c('SMURF_numbers')]
-all_cause_SNP_filtered_6year<-all_cause_SNP_filtered_6year[!colnames(all_cause_SNP_filtered_6year) %in% c('SMURF_numbers')]
-MACCE_SNP_filtered<-MACCE_SNP_filtered[!colnames(MACCE_SNP_filtered) %in% c('SMURF_numbers')]
-
-save(all_cause_SNP_filtered,file='C:/Users/30697/Desktop/PhD/Διπλωματικες/SMURFless/Αργυρω/Data/SNP_Death_dataset_filtered.Rda')
-save(MACCE_SNP_filtered,file='C:/Users/30697/Desktop/PhD/Διπλωματικες/SMURFless/Αργυρω/Data/SNP_MACCE_dataset_filtered.Rda')
-save(all_cause_SNP_filtered_6year,file='C:/Users/30697/Desktop/PhD/Διπλωματικες/SMURFless/Αργυρω/Data/SNP_Death_dataset_6year_filtered.Rda')

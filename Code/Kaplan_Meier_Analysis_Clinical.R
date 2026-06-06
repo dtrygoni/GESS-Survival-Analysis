@@ -152,9 +152,9 @@ summarize_survival_KM_tests <- function(dataset, time_col, event_col,factor_colu
 
 
 ########## Data ##############
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/Clinical_dataset.Rda')
-load("C:/Users/30697/Desktop/PhD/Working/Survival/Data/Allcausemortalify_data.Rda")
-load("C:/Users/30697/Desktop/PhD/Code/Database_engineering/MACCE_survival_data.Rda")
+load('./Clinical_dataset.Rda')
+load("./Allcausemortalify_data.Rda")
+load("./MACCE_survival_data.Rda")
 
 all_cause<-full_join(x=clinical_data,y=survival_dataset_death,by="ID")
 all_cause<-all_cause[!is.na(all_cause$Event),]
@@ -217,7 +217,7 @@ results_numerical[2:7]<-round(results_numerical[2:7],3)
 
 
 results_KM<-rbind(results_factor,results_numerical)
-write.csv(results_KM,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/Kaplan_Meier_Results_Clinical_Allcausemortality.csv',row.names=FALSE)
+write.csv(results_KM,file='./Kaplan_Meier_Results_Clinical_Allcausemortality.csv',row.names=FALSE)
 
 
 
@@ -265,7 +265,7 @@ results_numerical[2:7]<-round(results_numerical[2:7],3)
 
 
 results_KM<-rbind(results_factor,results_numerical)
-write.csv(results_KM,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/Kaplan_Meier_Results_Clinical_MACCE.csv',row.names=FALSE)
+write.csv(results_KM,file='./Kaplan_Meier_Results_Clinical_MACCE.csv',row.names=FALSE)
 
 
 

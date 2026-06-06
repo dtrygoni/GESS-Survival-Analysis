@@ -467,18 +467,17 @@ cols_to_exclude<-c('Time','Event','ID')
 
 
 ################## Data ###########################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_filtered.Rda')
+load('./Data/SNP_Death_dataset_filtered.Rda')
 all_cause_SNP_filtered<-all_cause_SNP_filtered[!colnames(all_cause_SNP_filtered) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
 all_cause_SNP_filtered$MPV<-as.numeric(all_cause_SNP_filtered$MPV)
 all_cause_SNP_filtered$PDW<-as.numeric(all_cause_SNP_filtered$PDW)
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_MACCE_dataset_filtered.Rda')
+load('./Data/SNP_MACCE_dataset_filtered.Rda')
 MACCE_SNP_filtered<-MACCE_SNP_filtered[!colnames(MACCE_SNP_filtered) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
 MACCE_SNP_filtered$MPV<-as.numeric(MACCE_SNP_filtered$MPV)
 MACCE_SNP_filtered$PDW<-as.numeric(MACCE_SNP_filtered$PDW)
 
-#load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_6year_filtered.Rda')
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Death_dataset_6year_filtered_MAF_10.Rda')
+load('./Data/SNP_Death_dataset_6year_filtered_MAF_10.Rda')
 all_cause_SNP_filtered_6year<-all_cause_SNP_filtered_6year[!colnames(all_cause_SNP_filtered_6year) %in% c("TOTAL.SS","culprit vessel: 1=RCA, 2=LCx, 3=LAD, 4=LM")]
 all_cause_SNP_filtered_6year$MPV<-as.numeric(all_cause_SNP_filtered_6year$MPV)
 all_cause_SNP_filtered_6year$PDW<-as.numeric(all_cause_SNP_filtered_6year$PDW)
@@ -519,7 +518,7 @@ colnames(clinical_set)<-make.names(colnames(clinical_set))
 clinical_set$Event<-as.numeric(as.character(clinical_set$Event))
 results_univ_cox <- univariate_model_results(clinical_set,'Time','Event',cols_to_exclude)
 clinical_covariates<-results_univ_cox[results_univ_cox$`p (LRT)`<0.10,]
-save(results_univ_cox,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/Clinical_univariate_results.Rda')
+save(results_univ_cox,file='./Results/COX_univariate_Death/Clinical_univariate_results.Rda')
 ######## SNP #
 names_snp<-colnames(snp_set)
 snp_set$Event<-as.numeric(as.character(snp_set$Event))
@@ -527,8 +526,8 @@ results_univ_cox_snp <- univariate_model_results_SNP(snp_set,'Time','Event',cols
 levels_snp<-results_univ_cox_snp$Level_SNPs
 results_univ_cox_snp<-results_univ_cox_snp$Result
 snp_covariates<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`<0.10,]
-save(results_univ_cox_snp,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_univariate_results.Rda')
-save(levels_snp,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death/SNP_levels.Rda')
+save(results_univ_cox_snp,file='./Results/COX_univariate_Death/SNP_univariate_results.Rda')
+save(levels_snp,file='./Results/COX_univariate_Death/SNP_levels.Rda')
 
 
 
@@ -549,7 +548,7 @@ names_clinical<-colnames(clinical_set)
 colnames(clinical_set)<-make.names(colnames(clinical_set))
 clinical_set$MACCE<-as.numeric(as.character(clinical_set$MACCE))
 results_univ_cox <- univariate_model_results(clinical_set,'Time','MACCE',cols_to_exclude)
-save(results_univ_cox,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/Clinical_univariate_results.Rda')
+save(results_univ_cox,file='./Results/COX_univariate_MACCE/Clinical_univariate_results.Rda')
 ######## SNP
 names_snp<-colnames(snp_set)
 snp_set$MACCE<-as.numeric(as.character(snp_set$MACCE))
@@ -559,8 +558,8 @@ results_univ_cox_snp<-results_univ_cox_snp$Result
 
 
 #snp_covariates<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`<0.10,]
-save(results_univ_cox_snp,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
-save(levels_snp,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_MACCE/SNP_levels.Rda')
+save(results_univ_cox_snp,file='./Results/COX_univariate_MACCE/SNP_univariate_results.Rda')
+save(levels_snp,file='./Results/COX_univariate_MACCE/SNP_levels.Rda')
 
 
 
@@ -581,7 +580,7 @@ colnames(clinical_set)<-make.names(colnames(clinical_set))
 clinical_set$Event<-as.numeric(as.character(clinical_set$Event))
 results_univ_cox <- univariate_model_results(clinical_set,'Time','Event',c('Time','Event'))
 clinical_covariates<-results_univ_cox[results_univ_cox$`p (LRT)`<0.10,]
-save(results_univ_cox,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
+save(results_univ_cox,file='./Results/COX_univariate_Death_6year/Clinical_univariate_results_MAF_10.Rda')
 ######## SNP ##################
 names_snp<-colnames(snp_set)
 snp_set$Event<-as.numeric(as.character(snp_set$Event))
@@ -589,8 +588,8 @@ results_univ_cox_snp <- univariate_model_results_SNP(snp_set,'Time','Event',c('T
 levels_snp<-results_univ_cox_snp$Level_SNPs
 results_univ_cox_snp<-results_univ_cox_snp$Result
 snp_covariates<-results_univ_cox_snp[results_univ_cox_snp$`p (LRT)`<0.10,]
-save(results_univ_cox_snp,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_univariate_results_MAF_10.Rda')
-save(levels_snp,file='C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_levels_MAF_10.Rda')
+save(results_univ_cox_snp,file='./Results/COX_univariate_Death_6year/SNP_univariate_results_MAF_10.Rda')
+save(levels_snp,file='./Results/COX_univariate_Death_6year/SNP_levels_MAF_10.Rda')
 
 
 

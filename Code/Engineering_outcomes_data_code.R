@@ -1,8 +1,8 @@
 library(readxl)
 library(lubridate)
 #######Read_files
-path <- 'C:/Users/30697/Desktop/PhD/Data/GESS/Survival Data revised_DT_ap_corrected.xlsx'
-path_enrollment <- 'C:/Users/30697/Desktop/PhD/Data/GESS/Enrollment Data_revised.xlsx'
+path <- './Survival Data revised_DT_ap_corrected.xlsx'
+path_enrollment <- './Enrollment Data_revised.xlsx'
 
 survival_data <- read_excel(path,col_types = c("numeric", "text", "date", 
                                                "text",'text',"date", "text", "date",
@@ -40,7 +40,7 @@ merged_alive_all$Event <- 0
 all_death_survival <-rbind(merged_death_f,merged_alive_all) 
 ### ID 892 patient should be excluded from Survival
 survival_dataset_death<-data.frame(all_death_survival[!(all_death_survival$ID %in% c(892,216,373,904)),])
-save(survival_dataset_death,file="C:/Users/30697/Desktop/PhD/Working/Survival/Data/Allcausemortalify_data.Rda")
+save(survival_dataset_death,file=./Allcausemortalify_data.Rda")
 
 
 
@@ -142,7 +142,7 @@ dataset_no_MACE <- no_MACE_data[,c("ID","Time","MACCE")]
 final_set <-rbind(final_data,dataset_no_MACE)
 ### ID 892 patient should be excluded from Survival
 survival_dataset_MACCE<-data.frame(final_set[!(final_set$ID %in% c(892,216,373,904)),])
-save(survival_dataset_MACCE,file="C:/Users/30697/Desktop/PhD/Working/Survival/Data/MACCE_survival_data.Rda")
+save(survival_dataset_MACCE,file="./MACCE_survival_data.Rda")
 
 
 
@@ -164,7 +164,7 @@ save(survival_dataset_MACCE,file="C:/Users/30697/Desktop/PhD/Working/Survival/Da
 ################################# 6 year mortality ##########################
 library(dplyr)
 final_date <-ymd('2025-12-22')
-survival_data<-read_excel('C:/Users/30697/Desktop/PhD/Working/Survival/6_year mortality_GESS.xlsx',col_types=c("numeric","numeric","date"))
+survival_data<-read_excel('./6_year mortality_GESS.xlsx',col_types=c("numeric","numeric","date"))
 #survival_extra<-read_excel('C:/Users/30697/Desktop/PhD/Working/Survival/6_year mortality_GESS_recheck.xlsx',col_types=c("numeric","numeric","numeric","date"))
 sum(!is.na(survival_data$`Death (yes =1, no=0)`))
 colnames(survival_data)<-c('ID','Death','Date')
@@ -198,7 +198,7 @@ all_death_survival <-rbind(merged_death_f,merged_alive_all)
 ### ID 892 patient should be excluded from Survival
 survival_dataset_death_6year<-data.frame(all_death_survival[!(all_death_survival$ID %in% c(892,216,373,904)),])
 
-save(survival_dataset_death_6year,file="C:/Users/30697/Desktop/PhD/Working/Survival/Data/Allcausemortalify_6year_data.Rda")
+save(survival_dataset_death_6year,file="./Allcausemortalify_6year_data.Rda")
 
 
 

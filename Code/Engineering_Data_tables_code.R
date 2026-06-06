@@ -19,14 +19,14 @@ columns_renaming<-function(old_columns,new_columns,dataset){
   return(dataset)
 }
 ###### Code databook
-path_book <- 'C:/Users/30697/Desktop/PhD/Data/GESS/Coding Book for Survival Analysis_ap.xlsx'
+path_book <- './Coding Book for Survival Analysis_ap.xlsx'
 data_book <-read_xlsx(path_book)
 
 survival_all <-data_book[data_book$`Selection for Survival Analysis`%in% c("Selected",'To be selected as well'),]
 features <-c('ID',"TOTAL SS",survival_all$`Variable Name`,'other.other','ACS')
 
 ###### Main code #########
-path_data <- 'C:/Users/30697/Desktop/PhD/Data/GESS/PatientData_final_TD_ap_22.10.xlsx'
+path_data <- './PatientData_final_TD_ap_22.10.xlsx'
 sheets <- readxl::excel_sheets(path_data) 
 ### Patient, History, differential, entry, biochemical, syntax tables only
 #Colnames different -> need to read first without header and then use header
@@ -212,7 +212,7 @@ for(col in colnames(data_table)){
 data_table[,factor_cols]<-lapply(data_table[factor_cols],factor)
 
 ##### Include galectin #####
-path_galectin <- 'C:/Users/30697/Desktop/PhD/Data/GESS/Galectin.xlsx'
+path_galectin <- './Galectin.xlsx'
 galectin<-read_excel(path_galectin)
 galectin$ID<-as.numeric(galectin$ID)
 clinical_data<-full_join(x=data_table,y=galectin,by="ID")
@@ -225,10 +225,10 @@ clinical_data$`SYNTAX.RISK` <-as.factor(ifelse(clinical_data$`SYNTAX.SCORE`==0,0
 
 
 
-save(clinical_data,file='C:/Users/30697/Desktop/PhD/Working/Survival/Data/Clinical_dataset.Rda')
+save(clinical_data,file='./Clinical_dataset.Rda')
 
 
-snps<-read_excel('C:/Users/30697/Desktop/PhD/Data/GESS/GESS_SNPs_final.xlsx')
+snps<-read_excel('./GESS_SNPs_final.xlsx')
 snps<-snps[!colnames(snps) %in% c('TOTAL SS')]
 full_dataset<-merge(clinical_data,snps,by="ID")
-save(full_dataset,file='C:/Users/30697/Desktop/PhD/Working/Survival/Data/SNP_Clinical_dataset.Rda')
+save(full_dataset,file='./SNP_Clinical_dataset.Rda')

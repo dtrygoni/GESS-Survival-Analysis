@@ -9,26 +9,26 @@ library(dplyr)
 library(ggplot2)
 
 ################## Dataset ################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Dataset.Rda')
+load('./Dataset.Rda')
 data<-all_cause_SNP_filtered_6year
 rm(all_cause_SNP_filtered_6year)
 ################## Load models ############
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Data_driven_Clinical_model.Rda')
+load('./Data_driven_Clinical_model.Rda')
 data_driven_clinical<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Data_driven_SNP_model.Rda')
+load('./Data_driven_SNP_model.Rda')
 data_driven_snp<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAX_model.Rda')
+load('./SYNTAX_model.Rda')
 syntax_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAX_SNP_model.Rda')
+load('./SYNTAX_SNP_model.Rda')
 syntax_snp_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAXII_model.Rda')
+load('./SYNTAXII_model.Rda')
 syntaxII_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAXII_SNP_model.Rda')
+load('./SYNTAXII_SNP_model.Rda')
 syntaxII_snp_model<-final_cox
 
 
@@ -47,7 +47,7 @@ names_all<-c()
 times<-seq(100,2000,100)
 iterations <- 999
 n <- nrow(data)
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Dataset.Rda')
+load('./Dataset.Rda')
 data<-all_cause_SNP_filtered_6year
 rm(all_cause_SNP_filtered_6year)
 
@@ -428,7 +428,7 @@ p2a <- p1_syntax + labs(x = xlab, y = NULL)
 p3a <- p1_syntaxII + labs(x = NULL, y = NULL)
 p_all<-p1a | p2a | p3a
 library(tidyverse)
-tiff('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results_paper/ROC_curves_1year_all.jpeg',units="in",width=16,height=7,res=300)
+tiff('./Results_paper/ROC_curves_1year_all.jpeg',units="in",width=16,height=7,res=300)
 p_all
 dev.off()
 
@@ -449,7 +449,7 @@ p2a <- p3_syntax + labs(x = xlab, y = NULL)
 p3a <- p3_syntaxII + labs(x = NULL, y = NULL)
 p_all<-p1a | p2a | p3a
 #library(tidyverse)
-tiff('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results_paper/ROC_curves_3year_all.jpeg',units="in",width=16,height=7,res=300)
+tiff('./Results_paper/ROC_curves_3year_all.jpeg',units="in",width=16,height=7,res=300)
 p_all
 dev.off()
 
@@ -467,7 +467,7 @@ p2a <- p5_syntax + labs(x = xlab, y = NULL)
 p3a <- p5_syntaxII + labs(x = NULL, y = NULL)
 p_all<-p1a | p2a | p3a
 #library(tidyverse)
-tiff('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results_paper/ROC_curves_5year_all.jpeg',units="in",width=16,height=7,res=300)
+tiff('./Results_paper/ROC_curves_5year_all.jpeg',units="in",width=16,height=7,res=300)
 p_all
 dev.off()
 
@@ -666,7 +666,7 @@ KM_survival <-function(dataset,time_col,event_col,factor_col){
 
 
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_levels.Rda')
+load('./COX_univariate_Death_6year/SNP_levels.Rda')
 levels_1<-levels_snp[["rs12041331"]]
 levels_2<-levels_snp[["rs2252641"]]
 levels_3<-levels_snp[["rs2569190"]]
