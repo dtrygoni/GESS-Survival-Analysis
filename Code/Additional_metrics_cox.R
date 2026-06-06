@@ -7,26 +7,26 @@ library(writexl)
 library(timeROC)
 
 ################## Dataset ################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Dataset.Rda')
+load('./Dataset.Rda')
 data<-all_cause_SNP_filtered_6year
 rm(all_cause_SNP_filtered_6year)
 ################## Load models ############
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Data_driven_Clinical_model.Rda')
+load('./Data_driven_Clinical_model.Rda')
 data_driven_clinical<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Data_driven_SNP_model.Rda')
+load('./Data_driven_SNP_model.Rda')
 data_driven_snp<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAX_model.Rda')
+load('./SYNTAX_model.Rda')
 syntax_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAX_SNP_model.Rda')
+load('./SYNTAX_SNP_model.Rda')
 syntax_snp_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAXII_model.Rda')
+load('./SYNTAXII_model.Rda')
 syntaxII_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAXII_SNP_model.Rda')
+load('./SYNTAXII_SNP_model.Rda')
 syntaxII_snp_model<-final_cox
 
 
@@ -542,7 +542,7 @@ KM_survival <-function(dataset,time_col,event_col,factor_col){
 
 
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Results/COX_univariate_Death_6year/SNP_levels.Rda')
+load('./SNP_levels.Rda')
 plts<-list()
 for(snp in snps){
   levels<-levels_snp[[snp]]

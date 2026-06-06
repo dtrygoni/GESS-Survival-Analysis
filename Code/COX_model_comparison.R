@@ -2,26 +2,26 @@
 rm(list=ls())
 library(survival)
 ################## Dataset ################
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Dataset.Rda')
+load('./Dataset.Rda')
 data<-all_cause_SNP_filtered_6year
 rm(all_cause_SNP_filtered_6year)
 ################## Load models ############
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Data_driven_Clinical_model.Rda')
+load('./Data_driven_Clinical_model.Rda')
 data_driven_clinical<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Data_driven_SNP_model.Rda')
+load('./Data_driven_SNP_model.Rda')
 data_driven_snp<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAX_model.Rda')
+load('./SYNTAX_model.Rda')
 syntax_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAX_SNP_model.Rda')
+load('./SYNTAX_SNP_model.Rda')
 syntax_snp_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAXII_model.Rda')
+load('./SYNTAXII_model.Rda')
 syntaxII_model<-final_cox
 
-load('C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/SYNTAXII_SNP_model.Rda')
+load('./SYNTAXII_SNP_model.Rda')
 syntaxII_snp_model<-final_cox
 
 
@@ -211,9 +211,9 @@ res_auc<-data.frame(Comparisons=comparisons, `AUC(1): 1-year`=AUC1s_360,`AUC(2):
 
 
 library(writexl)
-writexl::write_xlsx(res_auc,path='C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/Time_AUC_ROC_res.xlsx')
-writexl::write_xlsx(res_1,path='C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/AIC_BIC_C_res.xlsx')
-writexl::write_xlsx(res_2,path='C:/Users/30697/Desktop/PhD/Working/Survival/Code/Results/LRT_nested.xlsx')
+writexl::write_xlsx(res_auc,path='./Time_AUC_ROC_res.xlsx')
+writexl::write_xlsx(res_1,path='./AIC_BIC_C_res.xlsx')
+writexl::write_xlsx(res_2,path='./LRT_nested.xlsx')
 
 
 
