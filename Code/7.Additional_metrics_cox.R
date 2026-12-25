@@ -202,8 +202,8 @@ for(comp in comparisons){
     
     pec_fit <- pec(
       object = list(
-        Clinical = m1,
-        `Clinical+SNP` = m2
+        Clinical = model_j1,
+        `Clinical+SNP` = model_j2
       ),
       formula = m2$formula,
       data = data_i,

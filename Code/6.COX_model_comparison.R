@@ -1,6 +1,7 @@
 ################################## Model comparison ###############################
 rm(list=ls())
 library(survival)
+library(timeROC)
 ################## Dataset ################
 load('./Dataset.Rda')
 data<-all_cause_SNP_filtered_6year

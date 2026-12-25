@@ -51,8 +51,9 @@ history_table<-history_table[1:1046,]
 differential_names <-data.frame(read_excel(path_data,sheet=sheets[3],col_names=FALSE))[1,]
 differential_table<-data.frame(read_excel(path_data,sheet=sheets[3]))
 colnames(differential_table)<-differential_names
-differential_table<-differential_table[colnames(differential_table) %in% c('ΚΩΔΙΚΟΣ ΑΣΘΕΝΗ','STEMI',"chronic coronary" ,'ΚΑΡΔΙΑΚΗ ΑΝΕΠΑΡΚΕΙΑ')]
-colnames(differential_table)[4]<-'HEART FAILURE'
+differential_table<-differential_table[colnames(differential_table) %in% c('ΚΩΔΙΚΟΣ ΑΣΘΕΝΗ','STEMI',"chronic coronary" ,'ΚΑΡΔΙΑΚΗ ΑΝΕΠΑΡΚΕΙΑ',
+                                                                           "NSTEMI","Unstable Angina","ΣΤΑΘΕΡΗ ΣΤΗΘΑΓΧΗ")]
+colnames(differential_table)[7]<-'HEART FAILURE'
 
 
 

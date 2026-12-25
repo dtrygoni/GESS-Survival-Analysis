@@ -40,7 +40,7 @@ merged_alive_all$Event <- 0
 all_death_survival <-rbind(merged_death_f,merged_alive_all) 
 ### ID 892 patient should be excluded from Survival
 survival_dataset_death<-data.frame(all_death_survival[!(all_death_survival$ID %in% c(892,216,373,904)),])
-save(survival_dataset_death,file=./Allcausemortalify_data.Rda")
+save(survival_dataset_death,file="./Allcausemortalify_data.Rda")
 
 
 

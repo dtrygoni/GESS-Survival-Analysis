@@ -383,7 +383,7 @@ all_cause_6year<-all_cause_6year[!is.na(all_cause_6year$SYNTAX.SCORE),]
 
 
 ######################### Include "other.other" and "ACS" we lose only 10 patients from 1 ###### 
-path_data <- './GESS/PatientData_final_TD_ap_22.10.xlsx'
+path_data <- './PatientData_final_TD_ap_22.10.xlsx'
 sheets <- readxl::excel_sheets(path_data) 
 differential_table<-data.frame(read_excel(path_data,sheet=sheets[3]))
 differential_table$ID<-differential_table$ΚΩΔΙΚΟΣ.ΑΣΘΕΝΗ
